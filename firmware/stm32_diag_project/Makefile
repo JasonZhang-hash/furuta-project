@@ -1,6 +1,6 @@
-CC ?= arm-none-eabi-gcc
-OBJCOPY ?= arm-none-eabi-objcopy
-OPENOCD ?= openocd
+CC = arm-none-eabi-gcc
+OBJCOPY = arm-none-eabi-objcopy
+OPENOCD = openocd
 CFLAGS = -mcpu=cortex-m3 -mthumb -O0 -g -Wall -nostdlib -mfloat-abi=soft
 LDLIBS = -lgcc
 
@@ -17,3 +17,4 @@ flash: furuta_diag.hex
 
 clean:
 	rm -f furuta_diag.elf furuta_diag.hex
+
