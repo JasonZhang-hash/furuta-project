@@ -1,8 +1,8 @@
+OPENOCD = openocd
 CC = arm-none-eabi-gcc
 OBJCOPY = arm-none-eabi-objcopy
-OPENOCD = openocd
-CFLAGS = -mcpu=cortex-m3 -mthumb -O0 -g -Wall -nostdlib -mfloat-abi=soft
-LDLIBS = -lgcc
+CFLAGS  = -mcpu=cortex-m3 -mthumb -O0 -g -Wall -nostdlib -mfloat-abi=soft
+LDLIBS  = -lgcc
 
 all: furuta_diag.hex
 
@@ -13,8 +13,10 @@ furuta_diag.hex: furuta_diag.elf
 	$(OBJCOPY) -O ihex $< $@
 
 flash: furuta_diag.hex
-	$(OPENOCD) -f interface/stlink.cfg -f target/stm32f1x.cfg -c "program furuta_diag.hex verify reset exit"
+	$(OPENOCD) \
+		-f interface/stlink.cfg \
+		-f target/stm32f1x.cfg \
+		-c "program furuta_diag.hex verify reset exit"
 
 clean:
 	rm -f furuta_diag.elf furuta_diag.hex
-

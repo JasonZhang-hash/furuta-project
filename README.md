@@ -1,32 +1,27 @@
-# Furuta Project
+# Furuta 旋转倒立摆项目
 
-Furuta (rotary inverted pendulum) simulation, STM32 experiments, CAD sources, and engineering notes. The longer-term target is a double pendulum driven by one horizontal arm. A single-link Furuta is the first hardware validation milestone.
+整理日期：2026-11-23。目标为单级 Furuta：一个电机驱动水平横臂，末端摆杆被动摆动，通过能量起摆进入顶部反馈控制。直驱与双级 Furuta 保留为历史研究。
 
-## Contents
+这是一份现有研发代码的整理快照。当前未完成真实执行器约束下的起摆到持续平衡闭环验收。历史对话中的成功结论只能对应当时模型与参数，不能外推到当前代码或实机。
 
-- `simulations/`: single- and double-link models, swing-up experiments, and measured-parameter models.
-- `firmware/`: STM32 diagnostic and swing-up experiments. The top-level C files are integration examples for an STM32 HAL project; `stm32_diag_project/` contains a separate bare-metal diagnostic program.
-- `cad/`: OpenSCAD source models for arm and mounting parts. Render these to STL with OpenSCAD as needed.
-- `docs/`: design, hardware, simulation, results, and next-step notes.
+## 从这里开始
 
-## Run a simulation
+1. 阅读 [项目现状与已知问题](Docs/STATUS.md)。
+2. 阅读 [代码地图](Docs/CODE_MAP.md)，选择实验入口。
+3. 按 [运行与构建](Docs/RUNNING.md) 在新设备配置环境。
+4. 硬件接线与参数见 [硬件记录](Docs/HARDWARE.md)。
+5. 开发过程见 [项目历史](Docs/HISTORY.md)，文件来源见 [来源说明](Docs/PROVENANCE.md)。
 
-Use Python 3 with Tkinter. From the repository root:
+| 目录 | 内容 |
+| --- | --- |
+| Simulation | 单级、双级、直驱仿真，能量控制和小型神经网络搜索 |
+| STM32 | F103 诊断工程与独立固件草稿 |
+| Mechanical | OpenSCAD 可编辑横臂、摆杆、底座源文件 |
+| Experiments/CEM | 历史 CEM 搜索参数与过程数据 |
+| History | 有差异的早期代码备份 |
+| Docs | 接手说明、参数、验证证据及未完成项 |
+| Tools | 无窗口冒烟检查 |
 
-```sh
-python simulations/furuta_sim.py
-python simulations/double_furuta.py
-```
+保留原始文件名以维持导入关系。机械 STL 可从 SCAD 重新导出；历史训练结果未在本次重训。器件供应商整套例程、私人照片、账号迁移档案和 IDE 缓存未纳入此代码项目。
 
-The double model uses NumPy and SciPy when available for its LQR calculation; fallback behavior is implemented when they are absent. Install them with `python -m pip install -r requirements.txt` for the full path. Other simulation scripts are experiments with their own CLI options; run a script with `--help` where available.
-
-## Status
-
-The models and near-upright capture experiments are research prototypes. Reliable double-pendulum swing-up and capture with the modeled 35:1 motor have **not** been demonstrated. See [results and current status](docs/05%20-%20Results%20And%20Current%20Status.md) before interpreting simulation results as hardware performance.
-
-STM32 pin assignments, sensor zero offsets, motor direction, current limits, and travel cutoffs must be checked against the actual build before running motor code.
-
-## Source
-
-This repository collects existing Furuta work from local simulation, firmware, CAD, and project-note folders. Generated binaries, Python caches, IDE metadata, and the earlier direct-drive simulation are omitted.
-
+原 Obsidian 工程笔记另存于 [Physical-Notes](Docs/Physical-Notes/01%20-%20Project%20Overview.md)，作为历史设计记录。

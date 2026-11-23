@@ -1,9 +1,8 @@
 __pycache__/
 *.py[cod]
-.idea/
 .venv/
+.idea/
 *.elf
 *.hex
-*.bin
-*.o
-*.stl
+*.exe
+.env
